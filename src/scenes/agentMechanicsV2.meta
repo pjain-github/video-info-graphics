@@ -1,0 +1,46 @@
+{
+  "version": 0,
+  "timeEvents": [
+    {
+      "name": "maze_task",
+      "targetTime": 0.2
+    },
+    {
+      "name": "maze_shortcut",
+      "targetTime": 10.2
+    },
+    {
+      "name": "scale_out",
+      "targetTime": 19.85
+    },
+    {
+      "name": "message_card",
+      "targetTime": 27.05
+    },
+    {
+      "name": "board_wakes",
+      "targetTime": 32.85
+    },
+    {
+      "name": "board_grows",
+      "targetTime": 41.9
+    },
+    {
+      "name": "attack_route",
+      "targetTime": 46.4
+    },
+    {
+      "name": "swarm_pours",
+      "targetTime": 56.1
+    },
+    {
+      "name": "stop_wave",
+      "targetTime": 61.4
+    },
+    {
+      "name": "end",
+      "targetTime": 73
+    }
+  ],
+  "seed": 1450087673
+}

@@ -1,0 +1,58 @@
+{
+  "version": 0,
+  "timeEvents": [
+    {
+      "name": "hook_alert",
+      "targetTime": 1
+    },
+    {
+      "name": "zoom_into_board",
+      "targetTime": 3.5
+    },
+    {
+      "name": "hook_grid",
+      "targetTime": 5.8
+    },
+    {
+      "name": "chatbot_vs_agent",
+      "targetTime": 10.5
+    },
+    {
+      "name": "rl_scorer",
+      "targetTime": 22.5
+    },
+    {
+      "name": "reward_hacking",
+      "targetTime": 29.7
+    },
+    {
+      "name": "sandbox_prison",
+      "targetTime": 39.4
+    },
+    {
+      "name": "artifactory_board",
+      "targetTime": 43.8
+    },
+    {
+      "name": "scorer_deception",
+      "targetTime": 53.2
+    },
+    {
+      "name": "swarm_attack",
+      "targetTime": 64.8
+    },
+    {
+      "name": "shutdown_twist",
+      "targetTime": 72.3
+    },
+    {
+      "name": "now_what",
+      "targetTime": 79.5
+    },
+    {
+      "name": "end",
+      "targetTime": 86.5
+    }
+  ],
+  "seed": 3596830748
+}

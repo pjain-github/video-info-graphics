@@ -1,0 +1,46 @@
+{
+  "version": 0,
+  "timeEvents": [
+    {
+      "name": "hook_grid",
+      "targetTime": 1
+    },
+    {
+      "name": "chatbot_vs_agent",
+      "targetTime": 5.85
+    },
+    {
+      "name": "rl_scorer",
+      "targetTime": 17.45
+    },
+    {
+      "name": "reward_hacking",
+      "targetTime": 25.05
+    },
+    {
+      "name": "sandbox_prison",
+      "targetTime": 34.1
+    },
+    {
+      "name": "artifactory_board",
+      "targetTime": 38.4
+    },
+    {
+      "name": "scorer_deception",
+      "targetTime": 46.05
+    },
+    {
+      "name": "swarm_attack",
+      "targetTime": 57.35
+    },
+    {
+      "name": "shutdown_twist",
+      "targetTime": 64.15
+    },
+    {
+      "name": "end",
+      "targetTime": 71.35
+    }
+  ],
+  "seed": 1450087672
+}

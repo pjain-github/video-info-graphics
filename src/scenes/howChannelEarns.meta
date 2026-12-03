@@ -1,0 +1,42 @@
+{
+  "version": 0,
+  "timeEvents": [
+    {
+      "name": "ask",
+      "targetTime": 0.4
+    },
+    {
+      "name": "zoom_in",
+      "targetTime": 6.15
+    },
+    {
+      "name": "making",
+      "targetTime": 8.45
+    },
+    {
+      "name": "views",
+      "targetTime": 14.7
+    },
+    {
+      "name": "streams",
+      "targetTime": 20.2
+    },
+    {
+      "name": "merge",
+      "targetTime": 28.4
+    },
+    {
+      "name": "costs",
+      "targetTime": 31.05
+    },
+    {
+      "name": "takeaway",
+      "targetTime": 39
+    },
+    {
+      "name": "end",
+      "targetTime": 46.25
+    }
+  ],
+  "seed": 731204955
+}

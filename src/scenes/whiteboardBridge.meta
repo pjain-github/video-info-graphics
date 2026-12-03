@@ -1,0 +1,22 @@
+{
+  "version": 0,
+  "timeEvents": [
+    {
+      "name": "bad_news",
+      "targetTime": 1.2
+    },
+    {
+      "name": "zoom_into_board",
+      "targetTime": 3.8
+    },
+    {
+      "name": "machine_view",
+      "targetTime": 5.9
+    },
+    {
+      "name": "end",
+      "targetTime": 14.5
+    }
+  ],
+  "seed": 1450087672
+}
