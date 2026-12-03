@@ -25,7 +25,7 @@ npm-debug.log*
 __pycache__/
 
 # Temporary narration (regenerate with npm run voice:scratch)
-audio/*.scratch.wav
+audio/*
 
 # Downloaded reference footage (large, and not ours to share)
 references/videos/vidssave*
