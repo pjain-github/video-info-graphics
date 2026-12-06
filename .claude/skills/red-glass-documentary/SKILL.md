@@ -44,7 +44,7 @@ Defined once at the top of `redglass.js` and used by every kit. Never add a seco
 | Beat | Call | Notes |
 |---|---|---|
 | Plain text | `textBeat(t, a, b, kicker, lines, {red:[i], at:[…], px})` | centred, lines land one by one; draw `flatBg(k)` under it to hide the room |
-| News card | `article(t, a, b, x, y, w, {src, date, head, hlHead, deck, hl, hlKey, link})` (in common2d) | a generated card, never a screenshot; `hlKey` must match whole words incl. punctuation; scale with `g.scale` for full-screen |
+| News card | `newsCard(t, a, b, x, y, w, {src, date, head, hlHead, deck, body, hlBody, link})` | red-glass card, a generated summary and never a screenshot; the highlight phrases must match whole words incl. punctuation. (`article()` in common2d is the old serif card for Acts 1–7 only) |
 | Video | `videoCard(t, a, b, img, caption, sub, label)` | clip in a glass frame, slow push-in, label "AI-GENERATED · ILLUSTRATIVE" for AI clips |
 | Headline | `headline(t, a, b, kicker, line1, line2, pos, {dim})` | over the 3D room; `dim` darkens for a question |
 | Glass readout | `gcard(t, a, b, 'left'|'right'|'top', {kick, big, unit, label, note})` | alternate sides; `buildOff(READ)` moves the model to the free side |

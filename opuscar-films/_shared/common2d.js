@@ -34,7 +34,7 @@ function readout(t, t0, t1, pos, o) {
   if (big !== undefined) {
     const bpx = o.bigPx || (pos === 'center' ? 170 : 128), bwid = width(big, F.thin(bpx)), uw = o.unit ? width(o.unit, F.thin(60)) + 8 : 0, tot = bwid + uw;
     const bx = pos === 'left' ? ax - 6 : pos === 'right' ? ax - tot : ax - tot / 2;
-    txt(big, bx, Y + 4, F.thin(bpx), '#ff4d4d', a, { shadow: 18 }); if (o.unit) txt(o.unit, bx + bwid + 8, Y + 4, F.thin(60), '#ff4d4d', a, { shadow: 12 });
+    txt(big, bx, Y + 4, F.thin(bpx), '#ff3b4a', a, { shadow: 18 }); if (o.unit) txt(o.unit, bx + bwid + 8, Y + 4, F.thin(60), '#ff3b4a', a, { shadow: 12 });
     let yy = Y + 54 + (bpx > 128 ? 34 : 0); if (o.label) wrapLines(o.label, F.med(32), mw).forEach(l => { txt(l, ax, yy, F.med(32), CREAM, a, { shadow: 10, ...al }); yy += 40; });
     const nt = typeof o.note === 'function' ? o.note(t) : o.note; if (nt) wrapLines(nt, F.light(o.note && typeof o.note === 'function' && t >= 43 ? 26 : 21), mw).forEach(l => { txt(l, ax, yy + 4, F.light(typeof o.note === 'function' && t >= 43 ? 26 : 21), typeof o.note === 'function' && t >= 43 ? '#ffb4a8' : 'rgba(225,230,236,.78)', a, { ls: 1, ...al }); yy += 34; });
   } else {
@@ -67,6 +67,7 @@ function hlWrap(text, hl, font, x, y, maxW, lh, a) {          // wrapped text wi
     if (inHl) { g.fillStyle = `rgba(255,214,10,${.34 * a})`; g.fillRect(xx - 3, y + i * lh - lh * .78, ww + 1, lh * .98); } xx += ww; pos += w.length + 1; }); xx = x; g.fillStyle = `rgba(244,245,246,${a})`; g.fillText(ln.join(' '), x, y + i * lh); });
   g.restore(); return lines.length;
 }
+// LEGACY: the serif news card of Acts 1-7. New films use newsCard() from redglass.js (the red-glass theme).
 function article(t, a0, a1, x, y, w, o) {
   const a = env(t, a0, a1, .3, .3); if (a <= 0) return; g.save(); g.globalAlpha = a;
   const pad = 30; let yy = y + pad; const body = w - pad * 2;

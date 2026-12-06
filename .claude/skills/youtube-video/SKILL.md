@@ -16,12 +16,13 @@ Use the `fact-check-script` skill for any video that states facts.
 **Checkpoint:** the user approves or edits the script.
 
 ## 3. Style and beat sheet
-Pick the style from the content, then follow `docs/STYLE_GUIDE.md`.
+Pick the style from the content, then follow `docs/reference/STYLE_GUIDE.md`.
 
 | Script is mostly about | Style | Build with |
 |---|---|---|
-| Science, nature, everyday stories | Illustrated: characters, places, camera moves | backgrounds and the cast (`docs/CHARACTERS.md`) |
+| Science, nature, everyday stories | Illustrated: characters, places, camera moves | backgrounds and the cast (`docs/reference/CHARACTERS.md`) |
 | Systems, tech, business, code | Diagrams that change step by step, bold flat color | `ChipTile`, shapes, lines, `Wave` |
+| Investigative documentary about real machines, money or infrastructure | The red-glass documentary: white 3D blocks with red/glass graphics, mixed with text, news-card and clip beats. Caption News for shorts and fact-runs, Briefing Board for comparisons against a limit (`red-glass-documentary`, references in `references/videos/red-glass/`; the base rules are in `projection-room-style`) | Three.js films in `opuscar-films/`, rendered with `scripts/opuscar_film.sh` |
 | People, workplaces, opinions | Characters acting out the situation | the cast, `Bubble` |
 | Heavy math | Graphs and equations | Say that Manim may suit it better; ask before adding Python (`.venv` in this folder) |
 
