@@ -10,11 +10,20 @@ The format: the projection-room 3D block world (see `projection-room-style` for 
 Watch first (silent references, 1080p):
 - `references/videos/red-glass/aiCircle_mixed.mp4`: **the target format**, 40 s: text → news card → 3D money loop → framed video → 3D web → question.
 - `references/videos/red-glass/aiCircle_3d.mp4`: the same story, all 3D (30 s).
+- `references/videos/red-glass/projectionRoomStyle.mp4`: the projection-room look in this theme (54 s, nine beats, source `_src/sampleProjectionRoom.js`). It is the best example of the colour rule (red text, colourful animation) and of showing the mechanism (the steel beat).
 - `references/videos/red-glass/blockPeopleMeeting.mp4`: block people: walk cycle, seated meeting, pointing at a projected screen, a vote with a holdout (20 s).
 
 ## Theme tokens (one system for every format)
 Defined once at the top of `redglass.js` and used by every kit. Never add a second red, a second font or a different card style in a kit or a film.
-- **Red:** `RED2` `#ff3b4a`, the only accent. It covers big values, keywords, kickers, stamps, links, rings, glows (`RED_D` = the same red) and highlighter bands (`rgba(255,59,74,.38)`). Everything else is white `#f4f5f6`, grey (`MUTED`, or `INK_B` on the board) or the white blocks.
+- **Red is for text.** `RED2` `#ff3b4a` is used for big values, headline keywords, kickers, stamps and the highlighter. It is the emphasis on what you read.
+- **The animation is colourful.** 3D models, links, rings, particles and glows use the colours below by meaning, two or three per scene. All-red animation looks flat. Red in 3D only by rare exception. The default 3D glow (`RED_D`, used by `redLink` / `redPath` / `floorRing` / `rackRows`) is amber; pass a colour (last argument, or `{col}`) to choose. It covers big values, keywords, kickers, stamps, links, rings, glows (`RED_D` = the same red) and highlighter bands (`rgba(255,59,74,.38)`). Everything else is white `#f4f5f6`, grey (`MUTED`, or `INK_B` on the board) or the white blocks.
+- **Colours by meaning (animation):**
+  - `AMBER2` `#e9a23b`: electricity, money flowing, demand.
+  - `ORANGE2` `#ff8a3d`: delay, shortage, heat, risk.
+  - `CYAN2` `#3fb8c9`: working, delivered, efficient, domestic.
+  - `VIOLET2` `#8f83f0`: materials, fields, ghosts, speculative.
+
+  Use them at full strength on links, flows, rings, models and pin dots. Red stays in the text layer.
 - **Type:** one family, Helvetica Neue (`FN`), in fixed roles:
   - `BOLD` (800): headlines, captions, verdicts, tags.
   - `SEMI` (600): tracked kickers.
@@ -27,6 +36,7 @@ Defined once at the top of `redglass.js` and used by every kit. Never add a seco
 
 ## Quality bar (what makes the reference enjoyable, and ours professional)
 - **Something moves every 1–2 s:** a card lands, a number rolls, a line draws, a stamp hits. Nothing sits still unless it's a deliberate hold, and the camera never jumps.
+- **Show the mechanism, not just the objects.** A viewer with the sound off must understand what the model is doing. Make the cause visible as motion: flow, heat, things blocked, things lining up. Label both sides as cause → effect, e.g. "crystals point every way → energy lost as heat". Two coloured slabs with tiny parts explain nothing. (Example: the steel beat in `sampleProjectionRoom.js`.)
 - **One idea per screen,** said in at most about eight words on screen. A number always arrives with its source.
 - **Change the picture often:** switch between 3D, text, card and clip every few seconds, and change the format at each act.
 - **Pay off every setup:** a question gets its answer, and each act ends on a verdict line (red keyword).

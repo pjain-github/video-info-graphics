@@ -7,8 +7,8 @@ description: Create or edit Motion Canvas animations in this repo, including new
 
 ## Reuse before drawing
 Check `src/lib/` first.
-- Characters and backgrounds: `docs/CHARACTERS.md`. Place a character at `y={FLOOR}`, and start `yield person().live()` once per scene.
-- Look and motion rules: `docs/STYLE_GUIDE.md`. Colors come from `lib/theme.ts`.
+- Characters and backgrounds: the cast lives in `src/scenes/characters` (its guide is archived). Place a character at `y={FLOOR}`, and start `yield person().live()` once per scene.
+- Look and motion rules: the 2D Motion Canvas styles are archived. New documentaries use the `red-glass-documentary` skill. Colors for Motion Canvas scenes come from `lib/theme.ts`.
 - Helpers: `popIn`, `popOut`, `float` (`lib/animations.ts`), `createCaption`, and `lib/components/`.
 
 Put drawings that more than one video could use in `src/lib/`.
@@ -44,4 +44,3 @@ For a shot with fixed narration, run beats in one `all(...)` with `delay(startSe
 ## Verify
 Run `npm run typecheck`, then render and look at frames (`render-video`). A passing type check does not show that anything is visible, labeled correctly or inside the frame. After a visual fix, render and look again.
 - A custom `Shape` that only overrides `getPath()` has no size, so `shadowBlur` (or anything else that caches it) clips it away. Leave shadows off such shapes.
-- Motion ideas and what is already built from them: `docs/REFERENCE_ANIMATIONS.md`.

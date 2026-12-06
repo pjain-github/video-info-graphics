@@ -91,8 +91,8 @@ function overlay(t) {
     boardTag(lab, X0, y - 90, ss(seg(t, t0 + .5, t0 + .8)), { px: 40 });
     const t1 = t0 + 1.0, t2 = i === 3 ? t0 + 1.6 : t0 + 1.55, k = eio(seg(t, t1, t2)), end = wx(w), xin = Math.min(end, XDL);
     inkPath([[X0, y], [X0, y + 50]], seg(t, t1 - .15, t1), INK_B, 6); inkPath([[X0, y + 25], [xin, y + 25]], Math.min(1, k * (end - X0) / (xin - X0)), INK_B, 7);
-    if (end > XDL) inkPath([[XDL, y + 25], [end, y + 25]], (k * (end - X0) - (XDL - X0)) / (end - XDL), RED2, 8);
-    if (k >= 1) { arrowHead(end, y + 25, 0, 30, end > XDL ? RED2 : INK_B); inkPath([[end, y], [end, y + 50]], 1, end > XDL ? RED2 : INK_B, 6); }
+    if (end > XDL) inkPath([[XDL, y + 25], [end, y + 25]], (k * (end - X0) - (XDL - X0)) / (end - XDL), ORANGE2, 8);
+    if (k >= 1) { arrowHead(end, y + 25, 0, 30, end > XDL ? ORANGE2 : INK_B); inkPath([[end, y], [end, y + 50]], 1, end > XDL ? ORANGE2 : INK_B, 6); }
     inkText(num, end + 40, y + 52, 84, end > XDL ? '#f4f5f6' : INK_B, seg(t, t2, t2 + .35), { font: F.light });
     if (end > XDL) { inkText('+' + (w - DL) + ' wk late', end + 40, y - 40, 56, RED2, seg(t, t0 + 2.0, t0 + 2.4)); boardStamp('LATE', end + 520, y + 10, seg(t, t0 + 2.3, t0 + 2.5), { px: 74, rot: -6 - i * 2 }); }
     else inkTick(end + 330, y + 30, 70, seg(t, t0 + 2.0, t0 + 2.4));

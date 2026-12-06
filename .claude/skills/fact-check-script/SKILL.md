@@ -16,4 +16,4 @@ description: Check the factual claims in a video script before animating it, and
 5. Write the proposed narration to `inputs/<topic>.corrected.md`. Leave the original unchanged. Keep claims you could not check visible in the report, even if the rewrite keeps them.
 6. Tell the user the most serious problems first and wait for approval before animating.
 
-Example: `docs/APPLE_FACT_CHECK.md`.
+Keep the report while the video is in production. Once it is published, delete it: the repo keeps only `docs/reference/` (guides that apply to every video); a published video's title, description, shorts and subtitles are archived outside the repo.

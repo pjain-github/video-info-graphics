@@ -5,8 +5,14 @@
 // Needs: HEAD (THREE, scene, S, g, W, H, F, FN, txt, width, env, seg, eo, ss, projP) and C2D.
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 // THEME TOKENS: one red, one family (Helvetica Neue) in fixed weights, one glass. Every kit (capnews, briefing) uses these.
-const RED2 = '#ff3b4a', RED_D = RED2, MUTED = 'rgba(220,226,235,.66)', GLASS = 'rgba(13,15,21,.84)', EDGE = 'rgba(130,155,255,.20)';
+const RED2 = '#ff3b4a', ORANGE2 = '#ff8a3d', RED_D = '#e9a23b', MUTED = 'rgba(220,226,235,.66)', GLASS = 'rgba(13,15,21,.84)', EDGE = 'rgba(130,155,255,.20)';
 const BOLD = px => `800 ${px}px ${FN}`, SEMI = px => `600 ${px}px ${FN}`;   // headlines + captions / kickers; values use F.thin, labels F.med, notes F.mono
+// PALETTE: RED IS FOR TEXT (big values, headline keywords, kickers, stamps, highlighter); the ANIMATION (3D models, links,
+// rings, particles, glows) uses the other colours by meaning, two or three per scene: AMBER = electricity, money flowing,
+// demand; CYAN = working, delivered, efficient, domestic; VIOLET = materials, fields, ghosts / speculative; ORANGE = delay,
+// shortage, heat, risk. RED_D (the default 3D glow for redLink / redPath / floorRing / rackRows) is therefore amber; pass a
+// colour to pick another. Red in 3D only by rare exception.
+const AMBER2 = '#e9a23b', CYAN2 = '#3fb8c9', VIOLET2 = '#8f83f0';
 const rr = (x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
 // a dark glass panel: rounded, faint cool glow, thin edge, top sheen
 function glass(x, y, w, h, a, o = {}) {
@@ -68,19 +74,19 @@ const rbox = (w, h, d, r = 10) => new RoundedBoxGeometry(w, h, d, 3, Math.min(r,
 const rmk = (x, y, z, w, h, d, mat, par, r = 10) => { const m = new THREE.Mesh(rbox(w, h, d, r), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; par.add(m); return m; };
 const redMat = (k = 0) => new THREE.MeshStandardMaterial({ color: '#2a0a0e', emissive: new THREE.Color(RED_D), emissiveIntensity: k, roughness: .5 });
 // a glowing red tube that arcs from a to b; grow(k) reveals it along its length; pos(u) gives a point on it
-function redLink(a, b, lift = 420, r = 7, par) {
+function redLink(a, b, lift = 420, r = 7, par, col) {
   const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), M = A.clone().lerp(B, .5); M.y += lift;
   const curve = new THREE.QuadraticBezierCurve3(A, M, B), geo = new THREE.TubeGeometry(curve, 96, r, 10, false), mat = redMat(0);
-  const mesh = new THREE.Mesh(geo, mat); par.add(mesh); const n = geo.index.count;
-  const packets = Array.from({ length: 5 }, () => { const m = new THREE.Mesh(rbox(26, 26, 26, 5), redMat(4)); par.add(m); m.visible = false; return m; });
+  if (col) mat.emissive.set(col); const mesh = new THREE.Mesh(geo, mat); par.add(mesh); const n = geo.index.count;
+  const packets = Array.from({ length: 5 }, () => { const m = new THREE.Mesh(rbox(26, 26, 26, 5), redMat(4)); if (col) m.material.emissive.set(col); par.add(m); m.visible = false; return m; });
   return { curve, mesh, mat, packets, mid: curve.getPoint(.5),
     set(k, glow, flow = 0, speed = .35) { mesh.visible = k > .002; geo.setDrawRange(0, Math.floor(n * clamp(k, 0, 1) / 60) * 60); mat.emissiveIntensity = glow;
       packets.forEach((p, i) => { const u = ((flow * speed + i / packets.length) % 1); p.visible = flow > 0 && glow > .2 && u < k; if (p.visible) { p.position.copy(curve.getPoint(u)); p.rotation.set(u * 6, u * 9, 0); p.material.emissiveIntensity = 3.5 * Math.min(1, glow); } }); } };
 }
 // a glowing ring on the floor around a block (the reference's red circle, laid flat in 3D)
-function floorRing(x, z, rad, par) {
-  const m = new THREE.Mesh(new THREE.TorusGeometry(rad, 5, 8, 96), redMat(0)); m.rotation.x = -Math.PI / 2; m.position.set(x, 4, z); par.add(m);
-  const disk = new THREE.Mesh(new THREE.CircleGeometry(rad, 64), new THREE.MeshBasicMaterial({ color: RED_D, transparent: true, opacity: 0, depthWrite: false })); disk.rotation.x = -Math.PI / 2; disk.position.set(x, 2, z); par.add(disk);
+function floorRing(x, z, rad, par, col) {
+  const m = new THREE.Mesh(new THREE.TorusGeometry(rad, 5, 8, 96), redMat(0)); if (col) m.material.emissive.set(col); m.rotation.x = -Math.PI / 2; m.position.set(x, 4, z); par.add(m);
+  const disk = new THREE.Mesh(new THREE.CircleGeometry(rad, 64), new THREE.MeshBasicMaterial({ color: col || RED_D, transparent: true, opacity: 0, depthWrite: false })); disk.rotation.x = -Math.PI / 2; disk.position.set(x, 2, z); par.add(disk);
   return { at(x, z) { m.position.set(x, 4, z); disk.position.set(x, 2, z); }, set(k, pulse = 0) { const s = Math.max(.001, k) * (1 + .04 * pulse); m.scale.setScalar(s); disk.scale.setScalar(s); m.visible = k > .002; m.material.emissiveIntensity = 2.2 * k * (1 + .5 * pulse); disk.material.opacity = .07 * k * (1 + pulse); } };
 }
 
@@ -166,4 +172,22 @@ function newsCard(t, a0, a1, x, y, w, o) {
   if (o.deck) { txt(o.deck, x + pad, yy + 6, F.med(28), MUTED, a); yy += 50; }
   if (nb) { g.save(); g.globalAlpha = a * .12; g.fillStyle = '#fff'; g.fillRect(x + pad, yy, bw, 1); g.restore(); yy += 60; drawHl(o.body, o.hlBody, F.med(30), x + pad, yy, bw, 42, '#e8ebf0', a, eo(seg(t, a0 + 1.0, a0 + 1.6))); }
   txt(o.link, x + pad, y + h - 30, F.mono(18), MUTED, a, { ls: 1 });
+}
+
+// a glowing red tube along any path (power lines, pipes, routes): same API as redLink. pts: [[x,y,z], ...] (Catmull-Rom)
+function redPath(pts, r, par, o = {}) {
+  const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)), false, 'centripetal'), geo = new THREE.TubeGeometry(curve, o.seg || 240, r, 8, false), mat = redMat(0);
+  if (o.col) mat.emissive.set(o.col); const mesh = new THREE.Mesh(geo, mat); par.add(mesh); const n = geo.index.count, rs = 8 * 6;   // o.col: a secondary colour (quieter than red)
+  const packets = Array.from({ length: o.packets ?? 6 }, () => { const m = new THREE.Mesh(rbox(r * 4, r * 4, r * 4, r * .8), redMat(4)); if (o.col) m.material.emissive.set(o.col); par.add(m); m.visible = false; return m; });
+  return { curve, mesh, mat, packets, set(k, glow, flow = 0, speed = .25) { mesh.visible = k > .002; geo.setDrawRange(0, Math.floor(n * clamp(k, 0, 1) / rs) * rs); mat.emissiveIntensity = glow;
+    packets.forEach((p, i) => { const u = (flow * speed + i / packets.length) % 1; p.visible = flow > 0 && glow > .2 && u < k; if (p.visible) p.position.copy(curve.getPoint(u)); }); } };
+}
+// a steel lattice tower (merged rods), base at y = 0, cross arm along z; returns { mesh, arms: [[x,y,z] left, right] } in local units
+function latticeTower(par, x, z, h = 700, mat) {
+  const gs = [], L = 6, b = 110, tp = 26, ya = h * .86, C = (r, y) => [[-r, y, -r], [r, y, -r], [r, y, r], [-r, y, r]];
+  for (let i = 0; i <= L; i++) { const y = h * i / L, c = C(lerp(b, tp, i / L), y); for (let j = 0; j < 4; j++) gs.push(rod(c[j], c[(j + 1) % 4], 4, 5));
+    if (i < L) { const n = C(lerp(b, tp, (i + 1) / L), h * (i + 1) / L); for (let j = 0; j < 4; j++) { gs.push(rod(c[j], n[j], 6, 5)); gs.push(rod(c[j], n[(j + 1) % 4], 3, 4)); } } }
+  gs.push(rod([0, ya, -250], [0, ya, 250], 7, 6)); gs.push(rod([0, ya + 50, -150], [0, ya + 50, 150], 5, 6)); gs.push(rod([0, ya, -250], [0, h, 0], 3, 4)); gs.push(rod([0, ya, 250], [0, h, 0], 3, 4));
+  const m = new THREE.Mesh(mergeGeometries(gs), mat || std('#d9dade', { roughness: .5, metalness: .3 })); m.position.set(x, 0, z); m.castShadow = true; par.add(m);
+  return { mesh: m, arms: [[x, ya - 10, z - 240], [x, ya - 10, z + 240]] };
 }

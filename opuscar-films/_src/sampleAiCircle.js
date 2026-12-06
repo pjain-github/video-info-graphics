@@ -34,7 +34,8 @@ const amG = new THREE.Group(); amG.position.set(...AM); root.add(amG); rmk(0, 25
 const cwG = new THREE.Group(); cwG.position.set(...CW); root.add(cwG); for (let i = 0; i < 4; i++) rmk(-120 + i * 80, 90, 0, 50, 180, 200, WHITE, cwG, 8);
 const sats = [msG, amG, cwG];
 
-const rings = [NV, OA, OR, MS, AM, CW].map(([x, , z], i) => floorRing(x, z, i < 3 ? 330 : 240, root));
+const RCOL = [CYAN2, VIOLET2, ORANGE2, CYAN2, VIOLET2, ORANGE2];   // chips / models / cloud: each player its own colour; money links stay amber
+const rings = [NV, OA, OR, MS, AM, CW].map(([x, , z], i) => floorRing(x, z, i < 3 ? 330 : 240, root, RCOL[i]));
 const up = (p, y) => [p[0], y, p[2]];
 const L1 = redLink(up(NV, 200), up(OA, 420), 520, 8, root), L2 = redLink(up(OA, 420), up(OR, 180), 520, 8, root), L3 = redLink(up(OR, 180), up(NV, 200), 200, 8, root);
 const S1 = redLink(up(MS, 240), up(OA, 480), 420, 5, root), S2 = redLink(up(OA, 480), up(AM, 110), 420, 5, root), S3 = redLink(up(NV, 220), up(CW, 180), 300, 5, root), S4 = redLink(up(OA, 300), up(CW, 180), 380, 5, root);

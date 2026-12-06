@@ -20,4 +20,6 @@ out = R / (f"act{n}-projection" if n.isdigit() else n); out.mkdir(exist_ok=True)
 (out / "main.js").write_text(s)
 title = f"Act {n}" if n.isdigit() else n
 (out / "index.html").write_text(INDEX.replace("{{TITLE}}", title))
+if "fetch('us.json')" in s and not (out / "us.json").exists():          # the US map outline, for films that draw it
+    (out / "us.json").write_text((R / "_shared" / "us.json").read_text())
 print("built", out / "main.js", len(s))

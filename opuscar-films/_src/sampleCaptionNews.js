@@ -24,8 +24,8 @@ const HALL = 0, TOW = 5000, XF = 10000, BARS = 15000, CR = 20000;
 const hall = rackRows(root, HALL, 0, 6, 11);
 const TNAMES = ['Alphabet', 'Amazon', 'Meta', 'Microsoft'], towers = TNAMES.map((n, i) => rmk(TOW - 480 + i * 320, 300, 0, 200, 600, 200, WHITE, root, 14));
 const xfG = new THREE.Group(); xfG.position.set(XF, 0, 0); root.add(xfG); const xf = blockTransformer(xfG, { s: 1.4 }); const xfRing = floorRing(XF, 0, 420, root);
-const WK = 3.6, barL = rmk(BARS - 330, 0, 0, 220, 1, 220, WHITE, root, 10), barRm = glowMat(RED2, '#ecebe7'), barR = rmk(BARS + 330, 0, 0, 220, 1, 220, barRm, root, 10);
-const crates = Array.from({ length: 10 }, (_, i) => { const imp = i < 8, m = imp ? glowMat(RED2, '#ecebe7') : std('#ecebe7', { roughness: .7 });
+const WK = 3.6, barL = rmk(BARS - 330, 0, 0, 220, 1, 220, WHITE, root, 10), barRm = glowMat(ORANGE2, '#e08a4a'), barR = rmk(BARS + 330, 0, 0, 220, 1, 220, barRm, root, 10);
+const crates = Array.from({ length: 10 }, (_, i) => { const imp = i < 8, m = imp ? glowMat(ORANGE2, '#e08a4a') : glowMat(CYAN2, '#cfe6ea');
   const q = rmk(CR - 440 + (i % 5) * 220, 80, (Math.floor(i / 5) - .5) * 260, 160, 160, 160, m, root, 12); return [q, m, imp]; });
 
 // ---- shots: [t0, t1, from cam, to cam]; cam = [tx, ty, tz, yaw, pitch, dist]. Cuts land on multiples of 0.5 s.
@@ -57,8 +57,8 @@ function setState(t) {
   towers.forEach((q, i) => { const k = pop(t, 2.05 + i * .12, .4); q.scale.y = k; q.position.y = 300 * k; });
   xfRing.set(ss(seg(t, 5.8, 6.3)), .5 + .5 * Math.sin(t * 4));
   const lk = eo(seg(t, 14.8, 16.0)), hl = Math.max(1, 52 * WK * lk), hr = Math.max(1, 160 * WK * eo(seg(t, 15.0, 16.6)));
-  barL.scale.y = hl; barL.position.y = hl / 2; barR.scale.y = hr; barR.position.y = hr / 2; setG(barRm, .75 * ss(seg(t, 15.6, 16.4)), RED2);
-  crates.forEach(([q, m, imp], i) => { const k = pop(t, 18.05 + i * .06, .35); q.scale.setScalar(k); if (imp) setG(m, .8 * ss(seg(t, 18.9, 19.3)), RED2); });
+  barL.scale.y = hl; barL.position.y = hl / 2; barR.scale.y = hr; barR.position.y = hr / 2; setG(barRm, .75 * ss(seg(t, 15.6, 16.4)), ORANGE2);
+  crates.forEach(([q, m, imp], i) => { const k = pop(t, 18.05 + i * .06, .35); q.scale.setScalar(k); setG(m, (imp ? .75 : .55) * ss(seg(t, 18.9, 19.3)), imp ? ORANGE2 : CYAN2); });
   hall.strips.forEach(s => s.material.emissiveIntensity = 1.6 + .5 * Math.sin(t * 3));
   drawBg(t);
 }

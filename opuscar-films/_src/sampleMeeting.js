@@ -29,7 +29,7 @@ const LOOK = [['#ecebe7', '#4a4f58', '#3a3d44'], ['#e2ded6', '#2f3238', '#7a5a3a
 const seated = SEATS.map(([x, z, side], i) => { const h = human(root, { color: LOOK[i][0], legs: LOOK[i][1], hair: LOOK[i][2] }); h.G.position.set(x, 0, z + side * 6); h.G.rotation.y = side > 0 ? Math.PI : 0; return h; });
 const HOLD = 3;                                                          // the holdout (near side, middle)
 const pres = human(root, { color: '#f2f1ed', legs: '#2a2c31', hair: '#1e1f22', tie: redMat(2.2) });
-const ringP = floorRing(0, 0, 150, root), ringH = floorRing(SEATS[HOLD][0], SEATS[HOLD][1], 170, root);
+const ringP = floorRing(0, 0, 150, root, AMBER2), ringH = floorRing(SEATS[HOLD][0], SEATS[HOLD][1], 170, root, VIOLET2);
 const P0 = [1150, 640], P1 = [-720, 330], WALK = [1.4, 7.4], STEP = 120;
 const pathK = t => eio(seg(t, WALK[0], WALK[1]));
 const presXZ = t => { const k = pathK(t); return [lerp(P0[0], P1[0], k), lerp(P0[1], P1[1], k)]; };
@@ -41,7 +41,7 @@ function drawScreen(t) {
   c.font = `600 28px ${FN}`; c.letterSpacing = '8px'; c.fillStyle = '#ff3b4a'; c.fillText('THE PROPOSAL', 100, 130); c.letterSpacing = '0px';
   c.font = `800 64px ${FN}`; c.fillStyle = '#f4f5f6'; c.fillText('Build one more', 100, 215); c.fillStyle = '#ff3b4a'; c.fillText('data center.', 100, 290);
   const vals = [.28, .4, .55, .78, 1], bk = t2 => eo(seg(t, 8.8 + t2 * .25, 9.6 + t2 * .25));
-  vals.forEach((v, i) => { const bh = 260 * v * bk(i), x = 720 + i * 92; c.fillStyle = i === 4 ? '#ff3b4a' : 'rgba(236,235,231,.85)'; c.beginPath(); c.roundRect(x, 590 - bh, 62, bh, 8); c.fill(); });
+  vals.forEach((v, i) => { const bh = 260 * v * bk(i), x = 720 + i * 92; c.fillStyle = i === 4 ? AMBER2 : 'rgba(236,235,231,.85)'; c.beginPath(); c.roundRect(x, 590 - bh, 62, bh, 8); c.fill(); });
   c.font = `400 22px ${MN}`; c.fillStyle = 'rgba(220,226,235,.6)'; c.fillText('AI CAPEX · ILLUSTRATIVE', 100, 590); c.globalAlpha = 1; scrT.needsUpdate = true;
 }
 
@@ -93,7 +93,7 @@ function overlay(t) {
   txt('Bytesplained  ·  Reference', 96, 82, F.med(28), '#eef1f4', id, { ls: 1 });
   txt('CAST: BLOCK PEOPLE · ILLUSTRATIVE', 96, 118, F.mono(20), 'rgba(225,230,236,.6)', id, { ls: 2 });
   headline(t, .3, 3.4, 'REFERENCE · CAST', 'Block people,', 'in the room.', 'top', { px: 88 });
-  { const [px, pz] = presXZ(t), q = projP([px, 400, pz]); if (q) pin(t, 2.4, 7.6, q, { text: 'The presenter', sub: 'walk cycle', col: '#ff3b4a', dx: 40, len: 90 }); }
+  { const [px, pz] = presXZ(t), q = projP([px, 400, pz]); if (q) pin(t, 2.4, 7.6, q, { text: 'The presenter', sub: 'walk cycle', col: AMBER2, dx: 40, len: 90 }); }
   gcard(t, 4.0, 8.0, 'right', { kick: 'THE CAST', big: '7', label: 'Six seated, one walking', note: 'One reusable block-figure rig', w: 520 });
   { const q = projP([-1088, 720, 0]); if (q) pin(t, 9.4, 12.6, q, { text: 'Projected screen', sub: 'live canvas on the wall', col: '#fff', dx: 60, len: 70 }); }
   VOTE.forEach((v, i) => { const q = headTop(i); if (!q) return; if (v !== null) pill('YES', q[0], q[1] - 20, env(t, v + .3, 17.4, .25, .3), { col: '#e9ecef', px: 20, rot: -3 }); else pill('NO', q[0], q[1] - 20, env(t, 15.6, 17.4, .25, .3), { px: 22 }); });

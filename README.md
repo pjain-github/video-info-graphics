@@ -73,16 +73,16 @@ The included videos render at 60 FPS. FFmpeg for exporting is installed by `npm 
 | Project | What it shows |
 |---|---|
 | `why-is-the-sky-blue` | Simple three-scene starter |
-| `agentMechanics` | About 78 s of continuous system diagrams for an AI-agent story, one camera, draggable voiceover markers ([fact check](docs/AGENT_STORY_FACT_CHECK.md)) |
-| `agentMechanicsV2` | About 74 s: mazes, a wall of runs, message card, board hub, attack route, stop wave ([techniques](docs/REFERENCE_ANIMATIONS.md)) |
+| `agentMechanics` | About 78 s of continuous system diagrams for an AI-agent story, one camera, draggable voiceover markers |
+| `agentMechanicsV2` | About 74 s: mazes, a wall of runs, message card, board hub, attack route, stop wave |
 | `agentMechanicsV3` | `agentMechanics` without the grid: mood glow, the channel's agents, larger text |
 | `howChannelEarns` | About 50 s sample with the channel's cast: how a made-up channel's money comes in and goes out |
 | `whiteboardBridge` | The meeting room zooming into its board, which becomes a system diagram |
-| `characters` | The channel's cast, solo showcases and two group scenes ([guide](docs/CHARACTERS.md)) |
-| `unified-memory` | 19.5 s diagram test: two memory pools become one ([fact check](docs/APPLE_FACT_CHECK.md)) |
+| `characters` | The channel's cast, solo showcases and two group scenes |
+| `unified-memory` | 19.5 s diagram test: two memory pools become one |
 | `sky-blue-dive` | 10 s continuous shot with depth layers, camera moves and an expressive mascot |
 
-Guides: [style](docs/STYLE_GUIDE.md) and [characters](docs/CHARACTERS.md).
+Guides: the current documentary format is the `red-glass-documentary` skill; narration is in [docs/reference/NARRATION.md](docs/reference/NARRATION.md).
 
 ## Layout
 

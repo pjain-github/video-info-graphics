@@ -5,14 +5,14 @@ description: The channel's current documentary look: a dark room with white 3D b
 
 # Projection-room style (current channel look)
 
-This is the look of "The $650B AI Boom Is Waiting on a Transformer" (Acts 1–7). Watch the reference first: `references/videos/projectionRoomStyle.mp4` (54 s: capex towers, the lead-in power line, a red 160+ weeks readout, crystals, the supply pipe, the order book, the loop, an imports readout and the US factory map).
+This is the look of "The $650B AI Boom Is Waiting on a Transformer" (Acts 1–7). Watch the reference first: `references/videos/red-glass/projectionRoomStyle.mp4`. It runs 54 s through nine beats: capex towers, the power line, the 160+ week wait, the steel crystals, the supply pipe, the order book, the loop, imports and the US factory map. It was rebuilt in the red-glass theme from `opuscar-films/_src/sampleProjectionRoom.js`: red text and colourful animation.
 
-> **For new videos, use `red-glass-documentary`.** Its theme tokens override the colours on this page: one red `#ff3b4a` and no other accents, one font family, glass cards. The amber, cyan, violet and coral accents below belong to the transformer video (Acts 1–7) only. The camera, readout, pin and layout rules on this page still apply.
+> **For new videos, use `red-glass-documentary`.** Its theme tokens override the colours on this page: red `#ff3b4a` is for text (values, keywords, stamps), and the animation uses amber, cyan, violet and orange by meaning. The theme also fixes one font family and the glass cards. The full-strength amber, cyan, violet and coral accents below belong to the transformer video (Acts 1–7) only. The camera, readout, pin and layout rules on this page still apply.
 
 ## What it looks like
 - A dark room (`#05060a`-ish), white or light-grey 3D blocks, models and a floor slab. Data appears as projected light on the model, not as flat charts.
 - No glow background, no subtitles, no film grain. Keep it 3D: avoid flat 2D logo animations.
-- (Acts 1–7 only) Colour carries meaning. Amber = electricity, money, demand. Cyan = delivered, working. Violet = steel, ghost, field. Coral = delay, shortage, risk. White or grey = the model itself. New videos use red as the only accent.
+- (Acts 1–7 only) Colour carries meaning. Amber = electricity, money, demand. Cyan = delivered, working. Violet = steel, ghost, field. Coral = delay, shortage, risk. White or grey = the model itself. New videos keep these meanings in the animation (`AMBER2`, `CYAN2`, `VIOLET2`, `ORANGE2` for coral) and use red for text.
 - **Highlighted values (the big numbers) are red** (`#ff3b4a`, the theme's one red) and everything else is white. Use the big red value for one number per readout, never for body text.
 
 ## Text rules
