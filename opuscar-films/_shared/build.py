@@ -14,8 +14,8 @@ INDEX = """<!doctype html>
 n = sys.argv[1]
 src = f"act{n}.js" if n.isdigit() else f"{n}.js"
 s = (R / "_src" / src).read_text()
-for k, f in (("HEAD", "head.js"), ("GEOM", "geom.js"), ("GUTIL", "gutil.js"), ("TWHITE", "twhite.js"), ("C2D", "common2d.js"), ("RG", "redglass.js")):
-    s = s.replace("{{%s}}" % k, (R / "_shared" / f).read_text())
+for k, f in (("HEAD", "head.js"), ("GEOM", "geom.js"), ("GUTIL", "gutil.js"), ("TWHITE", "twhite.js"), ("C2D", "common2d.js"), ("RG", "redglass.js"), ("CN", "capnews.js"), ("BB", "briefing.js")):
+    if "{{%s}}" % k in s: s = s.replace("{{%s}}" % k, (R / "_shared" / f).read_text())
 out = R / (f"act{n}-projection" if n.isdigit() else n); out.mkdir(exist_ok=True)
 (out / "main.js").write_text(s)
 title = f"Act {n}" if n.isdigit() else n

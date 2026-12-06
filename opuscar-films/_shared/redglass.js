@@ -128,3 +128,22 @@ function videoCard(t, a0, a1, im, cap, sub, label = 'AI-GENERATED · ILLUSTRATIV
   txt(cap, x + 24, y + fh + 58, BOLD(34), '#f4f5f6', a, { ls: -.5 }); if (sub) txt(sub, x + 24, y + fh + 94, F.mono(22), 'rgba(220,226,235,.62)', a, { ls: 1 });
   txt(label, x + fw - 24, y + fh + 58, F.mono(20), 'rgba(235,238,242,.75)', a, { right: true, ls: 3 });
 }
+
+// ---------------- shared props (white blocks): a large power transformer and a data-hall rack row
+// blockTransformer(par, {s}) -> Group: tank, radiator fins on both sides, three HV bushings, conservator. ~ 420 x 360 x 220 at s = 1. Base at y = 0.
+function blockTransformer(par, o = {}) {
+  const G = new THREE.Group(); par.add(G); const s = o.s || 1, W1 = o.mat || std('#ecebe7', { roughness: .7 }), G1 = std('#c9cbd0', { roughness: .75 }), DK = std('#3a3d44', { roughness: .6 });
+  rmk(0, 130, 0, 300, 260, 200, W1, G, 14); rmk(0, 6, 0, 340, 12, 240, G1, G, 4);
+  for (let i = 0; i < 7; i++) for (const side of [-1, 1]) rmk(side * 182, 120, -84 + i * 28, 40, 200, 8, G1, G, 2);
+  for (let i = 0; i < 3; i++) { const x = -90 + i * 90; rmk(x, 272, -40, 34, 24, 34, DK, G, 6); for (let k = 0; k < 6; k++) rmk(x, 300 + k * 18, -40, 26 - k * 1.2, 12, 26 - k * 1.2, G1, G, 5); }
+  const cons = new THREE.Mesh(new THREE.CylinderGeometry(34, 34, 240, 24), W1); cons.rotation.z = Math.PI / 2; cons.position.set(0, 320, 70); cons.castShadow = true; G.add(cons);
+  rmk(-100, 285, 70, 14, 40, 14, G1, G, 3); rmk(100, 285, 70, 14, 40, 14, G1, G, 3);
+  G.scale.setScalar(s); return G;
+}
+// rackRows(par, x, z, rows, cols) -> {racks, strips}: white racks in rows, a thin red light strip on top of each row
+function rackRows(par, x0, z0, rows = 5, cols = 9, o = {}) {
+  const W1 = o.mat || std('#ecebe7', { roughness: .7 }), racks = [], strips = [];
+  for (let r = 0; r < rows; r++) { for (let c = 0; c < cols; c++) racks.push(rmk(x0 + (c - (cols - 1) / 2) * 78, 100, z0 + (r - (rows - 1) / 2) * 250, 64, 200, 110, W1, par, 6));
+    const m = redMat(1.6), st = new THREE.Mesh(new THREE.BoxGeometry(cols * 78, 6, 10), m); st.position.set(x0, 206, z0 + (r - (rows - 1) / 2) * 250 + 40); par.add(st); strips.push(st); }
+  return { racks, strips };
+}

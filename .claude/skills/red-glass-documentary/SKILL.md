@@ -1,6 +1,6 @@
 ---
 name: red-glass-documentary
-description: The channel's documentary format from Dec 2026 on. White 3D blocks in a dark room (projection-room look) merged with red/glass graphics, mixed with flat beats (plain text, generated news cards, framed video clips). Includes glowing red money links, floor rings and block people that walk, sit, point and vote. Use when making a new Bytesplained episode, sample or scene in this look, adding a text/news/video beat, showing money or deal flows between companies, putting people (a meeting, a presenter) on screen, or rendering an opuscar film with scripts/opuscar_film.sh.
+description: The channel's documentary format from Dec 2026 on. White 3D blocks in a dark room (projection-room look) merged with red/glass graphics, mixed with flat beats (plain text, generated news cards, framed video clips). Includes glowing red money links, floor rings and block people that walk, sit, point and vote, plus two red variants of Opuscar formats - Caption News (captions-first, hard cuts, red keyword blocks) and Briefing Board (one dark slate wall, ink, stamps, judgement frames). Use when making a caption-news cut or short, an engineering briefing or deadline comparison, or when making a new Bytesplained episode, sample or scene in this look, adding a text/news/video beat, showing money or deal flows between companies, putting people (a meeting, a presenter) on screen, or rendering an opuscar film with scripts/opuscar_film.sh.
 ---
 
 # Red-glass documentary
@@ -40,6 +40,43 @@ Watch first (silent references, 1080p):
   - Place and turn the figure with `G.position` and `G.rotation.y`; it faces +z.
   - `pose({walk: phase, amp, sit: 0..1, armL/armR: [forward°, side°, elbow°], head: yaw°, nod, lean})`.
   - Walk phase = distance / 120 × π. Seated arms on a table: `[22, ±6, 68]`. Hand up: `[168, -8, 6]`. Pointing sideways: `armL: [18, -82, 8]`.
+
+## Two more formats in the same theme (grammar borrowed from Opuscar styles, rebuilt in red)
+Both use our blocks, our red and our fonts. Pick one per episode or per act, and don't mix them inside one beat.
+
+**Caption News** (`_shared/capnews.js`, marker `{{CN}}`; sample `_src/sampleCaptionNews.js`; reference `references/videos/red-glass/captionNews.mp4`). News that reads with the sound off. Use it for shorts, cold opens and fast fact-runs.
+- **Captions lead.** `capLine(t, a, b, [{s, at, key, roll}], sub)` slams one line in chunks, bottom-left, with the keyword on a red block and a smaller context line under it.
+- **Furniture:**
+  - `capBug` is the channel bug.
+  - `sourceTag` appears whenever a number is on screen.
+  - `creditChip` labels clips.
+  - `lowerThird` is for a place or date only, never the main sentence.
+  - `capGrads` draws the gradients that keep type readable.
+- **Hard cuts between 3D sets** (`SH` shot table, each cut on a multiple of 0.5 s). Captions cross cuts and change at most every ~2.5 s.
+- **Formats.** Spend each once, each on a new fact:
+  - hook number rolling in the first 0.15 s;
+  - `sting` (a red ruled page that becomes the bug);
+  - `freezeFx` (grey the 3D with `stage.style.filter`, punch the camera);
+  - `docPage` (a generated page with a red highlighter);
+  - split screen (`splitDivider` plus two counters);
+  - punch-in with `callout`;
+  - a full-bleed clip with a lower third;
+  - a two-part verdict at 1.2× size;
+  - `endCard` with every source.
+
+**Briefing Board** (`_shared/briefing.js`, marker `{{BB}}`; sample `_src/sampleBriefing.js`; reference `references/videos/red-glass/briefingBoard.mp4`). An engineering briefing on one dark slate wall. Use it for comparisons against a limit, such as deadlines, budgets or capacity.
+- **One continuous camera:** no cuts. It rides the lines, and each tested item gets a judgement frame held ≥ 2.5 s, wider each time. The whole wall is shown only once, in the final pull-back, so design that last frame as a poster first.
+- **Ink meanings:**
+  - `INK_W` white = names and facts.
+  - `INK_B` steel blue = measurement (axes, dimension lines, measured numbers).
+  - `RED2` = the decision only (overrun, stamp, the verdict's key word).
+
+  Draw with `inkPath` (supports dashes), `inkText` (marker, written glyph by glyph; `ghost` for erased ideas), `arrowHead` and `inkTick`.
+- **Objects:** our block models on `ledge`s, lowered with `landZ` and pinned with `magnet`s.
+- **Printed pieces:** `boardTag`, `boardCard` (the secondary layer), and `boardStamp` ("LATE", "NO") with a camera jolt.
+- `buildBoard` gives the wall: slate, ghosts of earlier work, frame and marker tray.
+
+Shared props (in `redglass.js`): `blockTransformer(par, {s})`, and `rackRows(par, x, z, rows, cols)` for data-hall racks with red strips.
 
 ## Make a new film
 1. Copy a sample from `opuscar-films/_src/`:
