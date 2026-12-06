@@ -29,3 +29,7 @@ audio/*
 
 # Downloaded reference footage (large, and not ours to share)
 references/videos/vidssave*
+
+# Opuscar renderer work copy (scripts/opuscar_film.sh sets it up) and built sample films (rebuilt from opuscar-films/_src)
+.opuscar/
+opuscar-films/sample*/
