@@ -77,7 +77,7 @@ function overlay(t) {
   inkText('Opens in 2 years = 104 weeks', 260, 2930, 64, INK_B, seg(t, .8, 1.9), { tilt: -.8 });
   inkText('Illustrative', 1370, 2480, 38, INK_W, seg(t, 1.0, 1.4), { a: .6 });
   // the question, and an idea erased to a ghost
-  inkText('Can it switch on in time?', -2450, 3010, 120, INK_W, seg(t, 1.9, 3.3));
+  inkText('Can it switch on in time?', -2450, 3010, 120, INK_W, seg(t, 1.9, 3.3), { bold: true });
   const er = ss(seg(t, 4.5, 4.9)); inkText('Just order a transformer.', -2450, 2830, 78, INK_W, seg(t, 3.2, 3.9), { a: 1 - er * .99 }); if (er > 0) inkText('Just order a transformer.', -2450, 2830, 78, INK_W, 1, { ghost: true });
   // the axis (measurement), ridden by the camera
   const ax = seg(t, 5.3, 6.6); inkPath([[X0, 2450], [wx(208) + 140, 2450]], ax, INK_B, 7); if (ax >= 1) arrowHead(wx(208) + 150, 2450, 0, 34, INK_B);
@@ -93,18 +93,18 @@ function overlay(t) {
     inkPath([[X0, y], [X0, y + 50]], seg(t, t1 - .15, t1), INK_B, 6); inkPath([[X0, y + 25], [xin, y + 25]], Math.min(1, k * (end - X0) / (xin - X0)), INK_B, 7);
     if (end > XDL) inkPath([[XDL, y + 25], [end, y + 25]], (k * (end - X0) - (XDL - X0)) / (end - XDL), RED2, 8);
     if (k >= 1) { arrowHead(end, y + 25, 0, 30, end > XDL ? RED2 : INK_B); inkPath([[end, y], [end, y + 50]], 1, end > XDL ? RED2 : INK_B, 6); }
-    inkText(num, end + 40, y + 50, 78, INK_B, seg(t, t2, t2 + .35), { tilt: 0 });
+    inkText(num, end + 40, y + 52, 84, end > XDL ? '#f4f5f6' : INK_B, seg(t, t2, t2 + .35), { font: F.light });
     if (end > XDL) { inkText('+' + (w - DL) + ' wk late', end + 40, y - 40, 56, RED2, seg(t, t0 + 2.0, t0 + 2.4)); boardStamp('LATE', end + 520, y + 10, seg(t, t0 + 2.3, t0 + 2.5), { px: 74, rot: -6 - i * 2 }); }
     else inkTick(end + 330, y + 30, 70, seg(t, t0 + 2.0, t0 + 2.4));
   });
   // secondary layer (the camera only meets it in the pull-back)
   boardCard(1300, 1700, 1150, 620, 'SOURCES', ['~1 year: a few years ago', '128 wk: Wood Mackenzie, 2025', '160+ wk: Reuters, Jul 2026', '4 years: Reuters, Jul 2026'], ss(seg(t, 28.8, 29.4)), { lpx: 32, lh: 54 });
-  boardCard(650, 1980, 560, 300, 'THE GAP', ['128 − 104 = 24 wk'], ss(seg(t, 28.9, 29.5)), { lpx: 42, rot: -1.4 });
-  boardCard(1700, 390, 820, 330, 'THE TRANSFORMER DECIDES', ['Engineering briefing', 'Bytesplained · figures as reported'], ss(seg(t, 29.0, 29.6)), { lpx: 30, col: '#f4f5f6', rot: .5 });
+  boardCard(650, 1980, 560, 300, 'THE GAP', ['128 − 104 = 24 wk'], ss(seg(t, 28.9, 29.5)), { lpx: 42, boldFirst: true });
+  boardCard(1700, 390, 820, 330, 'THE TRANSFORMER DECIDES', ['Engineering briefing', 'Bytesplained · figures as reported'], ss(seg(t, 29.0, 29.6)), { lpx: 30, boldFirst: true });
   // leader to the verdict, then the verdict (the only red words)
   inkPath([[1100, 700], [1200, 880], [1020, 1060]], seg(t, 25.0, 25.8), INK_W, 6); if (t > 25.8) { const a1 = bP(1200, 880), a2 = bP(1020, 1060); if (a1 && a2) arrowHead(1020, 1060, Math.atan2(a2[1] - a1[1], a2[0] - a1[0]), 34, INK_W); }
-  inkText('The', 700, 1420, 200, INK_W, seg(t, 25.9, 26.2), { tilt: -1 }); inkText('transformer', 1030, 1415, 200, RED2, seg(t, 26.2, 27.1), { tilt: -1 });
-  inkText('sets the date.', 700, 1170, 200, INK_W, seg(t, 27.1, 28.0), { tilt: -1 });
+  inkText('The', 700, 1420, 190, INK_W, seg(t, 25.9, 26.2), { bold: true }); inkText('transformer', 1090, 1420, 190, RED2, seg(t, 26.2, 27.1), { bold: true });
+  inkText('sets the date.', 700, 1190, 190, INK_W, seg(t, 27.1, 28.0), { bold: true });
   dipBlack(t, 35.3, 36);
 }
 window.render = async t => { setCamera(t); setState(t); renderer.shadowMap.needsUpdate = true; post.composer.render(); overlay(t); };

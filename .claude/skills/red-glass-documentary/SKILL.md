@@ -12,6 +12,27 @@ Watch first (silent references, 1080p):
 - `references/videos/red-glass/aiCircle_3d.mp4`: the same story, all 3D (30 s).
 - `references/videos/red-glass/blockPeopleMeeting.mp4`: block people: walk cycle, seated meeting, pointing at a projected screen, a vote with a holdout (20 s).
 
+## Theme tokens (one system for every format)
+Defined once at the top of `redglass.js` and used by every kit. Never add a second red, a second font or a different card style in a kit or a film.
+- **Red:** `RED2` `#ff3b4a`, the only accent. It covers big values, keywords, kickers, stamps, links, rings, glows (`RED_D` = the same red) and highlighter bands (`rgba(255,59,74,.38)`). Everything else is white `#f4f5f6`, grey (`MUTED`, or `INK_B` on the board) or the white blocks.
+- **Type:** one family, Helvetica Neue (`FN`), in fixed roles:
+  - `BOLD` (800): headlines, captions, verdicts, tags.
+  - `SEMI` (600): tracked kickers.
+  - `F.thin`: big values.
+  - `F.light` / `F.med`: labels and body.
+  - `F.mono`: notes, sources, credits.
+
+  No serif, no marker or handwriting, no 900 black.
+- **Cards:** every text block is `glass()`: a dark rounded panel with a faint cool edge, a short red dash and a red kicker (`gcard`, `glist`, `newsCard`, `docPage`, `boardTag`, `boardCard`). Stamps are always the red `pill`.
+
+## Quality bar (what makes the reference enjoyable, and ours professional)
+- **Something moves every 1–2 s:** a card lands, a number rolls, a line draws, a stamp hits. Nothing sits still unless it's a deliberate hold, and the camera never jumps.
+- **One idea per screen,** said in at most about eight words on screen. A number always arrives with its source.
+- **Change the picture often:** switch between 3D, text, card and clip every few seconds, and change the format at each act.
+- **Pay off every setup:** a question gets its answer, and each act ends on a verdict line (red keyword).
+- **Rhythm:** cut and land on the music's beat; leave a short silence before the key line.
+- **Finish:** no overlaps, nothing cut off, text at least 22 px, labels on AI clips, every figure fact-checked.
+
 ## The look
 - Dark navy-black room, matte white rounded blocks with soft shadows. Red `#ff3b4a` is the accent: big values, kickers, stamps, links, rings. Everything else is white or grey.
 - **Headlines** are bold, and their second line is red ("The AI boom's money / *runs in a circle.*"). Big numbers stay thin and red.
@@ -42,7 +63,7 @@ Watch first (silent references, 1080p):
   - Walk phase = distance / 120 × π. Seated arms on a table: `[22, ±6, 68]`. Hand up: `[168, -8, 6]`. Pointing sideways: `armL: [18, -82, 8]`.
 
 ## Two more formats in the same theme (grammar borrowed from Opuscar styles, rebuilt in red)
-Both use our blocks, our red and our fonts. Pick one per episode or per act, and don't mix them inside one beat.
+Both use our blocks, our red, our fonts and our glass cards: they change the structure, never the look. Pick one per episode or per act, and don't mix them inside one beat.
 
 **Caption News** (`_shared/capnews.js`, marker `{{CN}}`; sample `_src/sampleCaptionNews.js`; reference `references/videos/red-glass/captionNews.mp4`). News that reads with the sound off. Use it for shorts, cold opens and fast fact-runs.
 - **Captions lead.** `capLine(t, a, b, [{s, at, key, roll}], sub)` slams one line in chunks, bottom-left, with the keyword on a red block and a smaller context line under it.
@@ -68,10 +89,10 @@ Both use our blocks, our red and our fonts. Pick one per episode or per act, and
 - **One continuous camera:** no cuts. It rides the lines, and each tested item gets a judgement frame held ≥ 2.5 s, wider each time. The whole wall is shown only once, in the final pull-back, so design that last frame as a poster first.
 - **Ink meanings:**
   - `INK_W` white = names and facts.
-  - `INK_B` steel blue = measurement (axes, dimension lines, measured numbers).
+  - `INK_B` theme grey = measurement (axes, dimension lines, measured numbers).
   - `RED2` = the decision only (overrun, stamp, the verdict's key word).
 
-  Draw with `inkPath` (supports dashes), `inkText` (marker, written glyph by glyph; `ghost` for erased ideas), `arrowHead` and `inkTick`.
+  Draw with `inkPath` (supports dashes), `inkText` (written on glyph by glyph in the theme fonts; `bold` for titles and verdicts, `ghost` for erased ideas), `arrowHead` and `inkTick`.
 - **Objects:** our block models on `ledge`s, lowered with `landZ` and pinned with `magnet`s.
 - **Printed pieces:** `boardTag`, `boardCard` (the secondary layer), and `boardStamp` ("LATE", "NO") with a camera jolt.
 - `buildBoard` gives the wall: slate, ghosts of earlier work, frame and marker tray.

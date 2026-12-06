@@ -8,7 +8,7 @@
 // circle callout; lower third for place/date only; a verdict; an end card with every source.
 // Needs HEAD, C2D, RG.
 const CN = { x: 120, y: 948, sy: 1012, px: 92, gap: 22 };
-const BLK = px => `900 ${px}px ${FN}`;
+const BLK = BOLD;   // captions use the theme's headline weight (800): one font family, one red, one glass
 // gradients that keep the type readable over any shot
 function capGrads(a = 1, top = true) {
   g.save(); g.globalAlpha = a; let gr = g.createLinearGradient(0, 560, 0, H); gr.addColorStop(0, 'rgba(4,5,8,0)'); gr.addColorStop(1, 'rgba(4,5,8,.84)'); g.fillStyle = gr; g.fillRect(0, 560, W, H - 560);
@@ -57,7 +57,7 @@ function sting(t, a0, a1, title, dateline) {
   for (let i = 0; i < 14; i++) { const y = 120 + i * 66, kk = eo(seg(t, a0 + .12 + i * .015, a0 + .4 + i * .015)); g.beginPath(); g.moveTo(x0 + 80, y); g.lineTo(x0 + 80 + (W - 160) * kk, y); g.stroke(); }
   g.strokeStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.moveTo(x0 + 150, 0); g.lineTo(x0 + 150, H); g.moveTo(x0 + 158, 0); g.lineTo(x0 + 158, H); g.stroke(); g.restore();
   const ks = seg(t, a0 + .18, a0 + .3); if (ks > 0) { g.save(); g.translate(x0 + 230, 600); g.scale(lerp(1.25, 1, eo(ks)), lerp(1.25, 1, eo(ks))); g.font = BLK(170); g.letterSpacing = '-4px'; g.fillStyle = '#fff'; g.globalAlpha = ks; g.fillText(title, 0, 0); g.restore(); }
-  txt(dateline, x0 + 236, 680, BLK(34), '#0b0c10', ss(seg(t, a0 + .5, a0 + .65)), { ls: 8 });
+  txt(dateline, x0 + 236, 680, SEMI(34), '#0b0c10', ss(seg(t, a0 + .5, a0 + .65)), { ls: 8 });
 }
 // freeze frame: white flash, brackets, timecode (the film greys the 3D with CSS and punches its camera)
 function freezeFx(t, a0, a1, tc) {
@@ -67,16 +67,16 @@ function freezeFx(t, a0, a1, tc) {
   g.fillStyle = RED2; g.beginPath(); g.arc(x1 - 230, y0 + 52, 10, 0, 7); g.fill(); g.restore();
   txt(tc, x1 - 210, y0 + 62, F.mono(30), '#fff', a, { ls: 2 });
 }
-// a document page, right of centre and bleeding off the right edge; a red highlighter sweeps over the key sentence
+// a document page in red glass: right of centre, bleeding off the right edge; a red highlighter sweeps the key sentence
 function docPage(t, a0, a1, o) {
-  const a = env(t, a0, a1, .15, .2); if (a <= 0) return; const k = eo(seg(t, a0, a0 + .18)), x = 620 + (1 - k) * 160, y = 150, w = W - 620 + 40, h = 700;
-  g.save(); g.globalAlpha = a; g.fillStyle = '#e9e7e1'; g.fillRect(x, y, w, h); g.fillStyle = '#0b0c10'; g.font = F.mono(20); g.letterSpacing = '3px'; g.fillText(o.head.toUpperCase(), x + 70, y + 70); g.letterSpacing = '0px';
-  g.fillStyle = 'rgba(11,12,16,.18)'; g.fillRect(x + 70, y + 92, w - 200, 2);
-  g.font = `700 46px ${SERIF}`; g.fillStyle = '#16171b'; g.fillText(o.title, x + 70, y + 160);
-  const lines = o.lines, lh = 52; let yy = y + 240; const hk = eo(seg(t, o.hlAt, o.hlAt + .5));
-  lines.forEach((l, i) => { g.font = `400 32px ${SERIF}`; if (l === null) { g.fillStyle = 'rgba(22,23,27,.16)'; g.fillRect(x + 70, yy - 22, w - 260 - (i % 3) * 120, 18); }
-    else { const lw = g.measureText(l).width; if (i === o.hlLine) { g.fillStyle = 'rgba(255,59,74,.42)'; g.fillRect(x + 64, yy - 34, (lw + 12) * hk, 46); } g.fillStyle = '#16171b'; g.fillText(l, x + 70, yy); } yy += lh; });
-  g.fillStyle = 'rgba(22,23,27,.55)'; g.font = F.mono(18); g.fillText(o.foot, x + 70, y + h - 36); g.restore();
+  const a = env(t, a0, a1, .15, .2); if (a <= 0) return; const k = eo(seg(t, a0, a0 + .18)), x = 620 + (1 - k) * 160, y = 150, w = W - 620 + 60, h = 700;
+  glass(x, y, w, h, a, { r: 22 }); g.save(); g.globalAlpha = a; g.fillStyle = RED2; g.fillRect(x + 70, y + 62, 34, 3); g.restore();
+  kicker(o.head.toUpperCase(), x + 118, y + 72, a, RED2, { px: 18, ls: 5 });
+  txt(o.title, x + 70, y + 160, BOLD(54), '#f4f5f6', a, { ls: -1 });
+  const lh = 56; let yy = y + 250; const hk = eo(seg(t, o.hlAt, o.hlAt + .5));
+  o.lines.forEach((l, i) => { if (l === null) { g.save(); g.globalAlpha = a * .1; g.fillStyle = '#fff'; g.fillRect(x + 70, yy - 22, w - 300 - (i % 3) * 120, 16); g.restore(); }
+    else { g.save(); g.font = F.med(36); const lw = g.measureText(l).width; g.restore(); if (i === o.hlLine) { g.save(); g.globalAlpha = a; g.fillStyle = 'rgba(255,59,74,.38)'; g.fillRect(x + 64, yy - 38, (lw + 12) * hk, 50); g.restore(); } txt(l, x + 70, yy, F.med(36), '#f4f5f6', a); } yy += lh; });
+  txt(o.foot, x + 70, y + h - 40, F.mono(18), MUTED, a, { ls: 1 });
 }
 // circle callout on a projected point, with a leader and a label
 function callout(t, a0, a1, p, r, label) { const a = env(t, a0, a1, .15, .2); if (a <= 0 || !p) return; const k = eo(seg(t, a0, a0 + .35));

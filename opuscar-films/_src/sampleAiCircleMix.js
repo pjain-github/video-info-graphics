@@ -107,10 +107,9 @@ function flat(t, im) {
   textBeat(t, .3, 4.7, 'SEPTEMBER 22, 2025', ['Nvidia said it would invest', 'up to $100 billion', 'in OpenAI.'], { red: [1], at: [.3, 1.1, 1.9] });
   const na = env(t, 4.9, 9.7, .35, .35); if (na > 0) {
     kicker('THE DEAL', W / 2, 190, na, RED2, { center: true });
-    g.save(); g.translate(W / 2, 230); g.scale(1.4, 1.4);
-    article(t, 4.9, 9.7, -430, (1 - eo(seg(t, 4.9, 5.4))) * 18, 860, { src: 'Summary of reporting', date: 'September 22, 2025',
+    newsCard(t, 4.9, 9.7, W / 2 - 600, 240, 1200, { src: 'Summary of reporting', date: 'September 22, 2025',
       head: 'Nvidia to invest up to $100 billion in OpenAI to build AI data centers', hlHead: 'up to $100 billion', deck: 'OpenAI will use the money to buy Nvidia systems.',
-      hl: 'The money goes in as investment and comes back as chip orders, a loop critics call circular.', hlKey: 'comes back as chip orders,', link: 'GENERATED CARD · REUTERS, CNBC, SEP 2025' }); g.restore(); }
+      body: 'The money goes in as investment and comes back as chip orders, a loop critics call circular.', hlBody: 'comes back as chip orders,', link: 'GENERATED CARD · REUTERS, CNBC, SEP 2025' }); }
   videoCard(t, 26.4, 31.0, im, 'All of it ends up as power demand.', 'Data centers need new lines, substations and transformers');
   textBeat(t, 36.4, 39.4, 'THE QUESTION', ['Same dollars,', 'counted twice?'], { red: [1], px: 104, at: [.1, .8] });
 }

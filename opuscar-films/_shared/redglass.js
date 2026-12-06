@@ -4,8 +4,9 @@
 // glowing red floor rings under the subject and red light-tube links between blocks.
 // Needs: HEAD (THREE, scene, S, g, W, H, F, FN, txt, width, env, seg, eo, ss, projP) and C2D.
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-const RED2 = '#ff3b4a', RED_D = '#ff2436', GLASS = 'rgba(13,15,21,.84)', EDGE = 'rgba(130,155,255,.20)';
-const BOLD = px => `800 ${px}px ${FN}`, SEMI = px => `600 ${px}px ${FN}`;
+// THEME TOKENS: one red, one family (Helvetica Neue) in fixed weights, one glass. Every kit (capnews, briefing) uses these.
+const RED2 = '#ff3b4a', RED_D = RED2, MUTED = 'rgba(220,226,235,.66)', GLASS = 'rgba(13,15,21,.84)', EDGE = 'rgba(130,155,255,.20)';
+const BOLD = px => `800 ${px}px ${FN}`, SEMI = px => `600 ${px}px ${FN}`;   // headlines + captions / kickers; values use F.thin, labels F.med, notes F.mono
 const rr = (x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
 // a dark glass panel: rounded, faint cool glow, thin edge, top sheen
 function glass(x, y, w, h, a, o = {}) {
@@ -43,7 +44,7 @@ function gcard(t, t0, t1, pos, o) {
   glass(x, y, cw, ch, a); g.save(); g.globalAlpha = a; g.fillStyle = RED2; g.fillRect(x + 40, y + 32, 34 * k, 3); g.restore();
   kicker(o.kick, x + 40 + 34 * k + 14, y + 42, a, RED2, { px: 20, ls: 5 });
   let yy = y + 70;
-  if (o.big) { const bw = txt(o.big, x + 34, yy + bpx * .82, F.thin(bpx), '#ff4d4d', a, { shadow: 18 }); if (o.unit) txt(o.unit, x + 34 + bw + 10, yy + bpx * .82, F.light(44), '#ff4d4d', a); yy += bpx + 18; }
+  if (o.big) { const bw = txt(o.big, x + 34, yy + bpx * .82, F.thin(bpx), RED2, a, { shadow: 18 }); if (o.unit) txt(o.unit, x + 34 + bw + 10, yy + bpx * .82, F.light(44), RED2, a); yy += bpx + 18; }
   lab.forEach(l => { txt(l, x + 40, yy + 30, BOLD(34), '#f4f5f6', a, { ls: -.5 }); yy += 42; });
   if (nts.length) { yy += 18; nts.forEach(l => { txt(l, x + 40, yy + 18, F.mono(22), 'rgba(220,226,235,.66)', a, { ls: .5 }); yy += 30; }); }
 }
@@ -146,4 +147,23 @@ function rackRows(par, x0, z0, rows = 5, cols = 9, o = {}) {
   for (let r = 0; r < rows; r++) { for (let c = 0; c < cols; c++) racks.push(rmk(x0 + (c - (cols - 1) / 2) * 78, 100, z0 + (r - (rows - 1) / 2) * 250, 64, 200, 110, W1, par, 6));
     const m = redMat(1.6), st = new THREE.Mesh(new THREE.BoxGeometry(cols * 78, 6, 10), m); st.position.set(x0, 206, z0 + (r - (rows - 1) / 2) * 250 + 40); par.add(st); strips.push(st); }
   return { racks, strips };
+}
+
+// red-glass news card (replaces the serif article card): glass, red kicker, bold headline with a red highlight band on the
+// key phrase, a body line with its own highlight, mono footer naming it a generated summary and its sources
+function hlLines(text, hl, font, maxW) { g.save(); g.font = font; const out = []; let cur = []; for (const w of text.split(' ')) { const tl = [...cur, w].join(' '); if (g.measureText(tl).width > maxW && cur.length) { out.push(cur); cur = [w]; } else cur.push(w); } if (cur.length) out.push(cur); g.restore(); return out; }
+function drawHl(text, hl, font, x, y, maxW, lh, col, a, k = 1) {
+  const lines = hlLines(text, hl, font, maxW), start = hl ? text.indexOf(hl) : -1; let pos = 0; g.save(); g.font = font; g.globalAlpha = a;
+  lines.forEach((ln, i) => { let xx = x; ln.forEach(w => { const ww = g.measureText(w + ' ').width, inHl = start >= 0 && pos >= start && pos < start + hl.length;
+    if (inHl) { g.fillStyle = 'rgba(255,59,74,.38)'; g.fillRect(xx - 4, y + i * lh - lh * .74, (ww + 2) * k, lh * .92); } xx += ww; pos += w.length + 1; }); g.fillStyle = col; g.fillText(ln.join(' '), x, y + i * lh); });
+  g.restore(); return lines.length; }
+function newsCard(t, a0, a1, x, y, w, o) {
+  const a = env(t, a0, a1, .3, .3); if (a <= 0) return; const k = eo(seg(t, a0, a0 + .4)), hk = eo(seg(t, a0 + .5, a0 + 1.1)), pad = 44, bw = w - pad * 2;
+  const nh = hlLines(o.head, '', BOLD(44), bw).length, nb = o.body ? hlLines(o.body, '', F.med(30), bw).length : 0, h = 130 + nh * 54 + (o.deck ? 50 : 0) + (nb ? 30 + nb * 42 : 0) + 70;
+  y += (1 - k) * 24; glass(x, y, w, h, a); g.save(); g.globalAlpha = a; g.fillStyle = RED2; g.fillRect(x + pad, y + 46, 34, 3); g.restore();
+  kicker(o.src.toUpperCase(), x + pad + 48, y + 56, a, RED2, { px: 18, ls: 5 }); txt(o.date.toUpperCase(), x + w - pad, y + 56, F.mono(18), MUTED, a, { right: true, ls: 2 });
+  let yy = y + 130; drawHl(o.head, o.hlHead, BOLD(44), x + pad, yy, bw, 54, '#f4f5f6', a, hk); yy += nh * 54;
+  if (o.deck) { txt(o.deck, x + pad, yy + 6, F.med(28), MUTED, a); yy += 50; }
+  if (nb) { g.save(); g.globalAlpha = a * .12; g.fillStyle = '#fff'; g.fillRect(x + pad, yy, bw, 1); g.restore(); yy += 60; drawHl(o.body, o.hlBody, F.med(30), x + pad, yy, bw, 42, '#e8ebf0', a, eo(seg(t, a0 + 1.0, a0 + 1.6))); }
+  txt(o.link, x + pad, y + h - 30, F.mono(18), MUTED, a, { ls: 1 });
 }
