@@ -1,7 +1,7 @@
 // ================================================================ RED GLASS (merged theme)
 // Projection-room blocks + the red/glass graphic language: dark rounded glass cards with a soft
 // glow edge, bold headlines whose second line is red, tracked red kickers, tilted red pills,
-// glowing red floor rings under the subject and red light-tube links between blocks.
+// glowing floor rings under the subject and light-tube links between blocks (animation colours by meaning; red is for text).
 // Needs: HEAD (THREE, scene, S, g, W, H, F, FN, txt, width, env, seg, eo, ss, projP) and C2D.
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 // THEME TOKENS: one red, one family (Helvetica Neue) in fixed weights, one glass. Every kit (capnews, briefing) uses these.
@@ -73,7 +73,7 @@ function dipBlack(t, a, b) { const k = ss(seg(t, a, b)); if (k > 0) { g.save(); 
 const rbox = (w, h, d, r = 10) => new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2 - .01, h / 2 - .01, d / 2 - .01));
 const rmk = (x, y, z, w, h, d, mat, par, r = 10) => { const m = new THREE.Mesh(rbox(w, h, d, r), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; par.add(m); return m; };
 const redMat = (k = 0) => new THREE.MeshStandardMaterial({ color: '#2a0a0e', emissive: new THREE.Color(RED_D), emissiveIntensity: k, roughness: .5 });
-// a glowing red tube that arcs from a to b; grow(k) reveals it along its length; pos(u) gives a point on it
+// a glowing tube that arcs from a to b (default amber; pass col); grow(k) reveals it along its length; packets flow along it
 function redLink(a, b, lift = 420, r = 7, par, col) {
   const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), M = A.clone().lerp(B, .5); M.y += lift;
   const curve = new THREE.QuadraticBezierCurve3(A, M, B), geo = new THREE.TubeGeometry(curve, 96, r, 10, false), mat = redMat(0);
@@ -147,7 +147,7 @@ function blockTransformer(par, o = {}) {
   rmk(-100, 285, 70, 14, 40, 14, G1, G, 3); rmk(100, 285, 70, 14, 40, 14, G1, G, 3);
   G.scale.setScalar(s); return G;
 }
-// rackRows(par, x, z, rows, cols) -> {racks, strips}: white racks in rows, a thin red light strip on top of each row
+// rackRows(par, x, z, rows, cols) -> {racks, strips}: white racks in rows, a thin light strip (default amber) on top of each row
 function rackRows(par, x0, z0, rows = 5, cols = 9, o = {}) {
   const W1 = o.mat || std('#ecebe7', { roughness: .7 }), racks = [], strips = [];
   for (let r = 0; r < rows; r++) { for (let c = 0; c < cols; c++) racks.push(rmk(x0 + (c - (cols - 1) / 2) * 78, 100, z0 + (r - (rows - 1) / 2) * 250, 64, 200, 110, W1, par, 6));
@@ -174,7 +174,7 @@ function newsCard(t, a0, a1, x, y, w, o) {
   txt(o.link, x + pad, y + h - 30, F.mono(18), MUTED, a, { ls: 1 });
 }
 
-// a glowing red tube along any path (power lines, pipes, routes): same API as redLink. pts: [[x,y,z], ...] (Catmull-Rom)
+// a glowing tube along any path (power lines, pipes, routes; default amber, {col} to choose): same API as redLink. pts: [[x,y,z], ...] (Catmull-Rom)
 function redPath(pts, r, par, o = {}) {
   const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)), false, 'centripetal'), geo = new THREE.TubeGeometry(curve, o.seg || 240, r, 8, false), mat = redMat(0);
   if (o.col) mat.emissive.set(o.col); const mesh = new THREE.Mesh(geo, mat); par.add(mesh); const n = geo.index.count, rs = 8 * 6;   // o.col: a secondary colour (quieter than red)

@@ -33,3 +33,33 @@ references/videos/vidssave*
 # Opuscar renderer work copy (scripts/opuscar_film.sh sets it up) and built sample films (rebuilt from opuscar-films/_src)
 .opuscar/
 opuscar-films/sample*/
+
+# Licensed music: the track files are not ours to redistribute (README.md with licences and credit lines is kept)
+references/background_music/*
+!references/background_music/README.md
+
+# Archived: the published transformer (George) video - act films, word timings, its AI clips, one-off scripts,
+# old Motion Canvas transformer experiments and archived reference videos. Kept on disk, never pushed.
+opuscar-films/act*-projection/
+opuscar-films/act2-preview/
+opuscar-films/transformer-white/
+opuscar-films/_words/
+opuscar-films/_src/act*.js
+opuscar-films/_src/*.old.words.json
+references/clips/*
+!references/clips/C4_powerline-flight.mp4
+references/videos/archived/
+scripts/alt_narration.py
+scripts/build_subtitles.py
+scripts/finish_short.py
+scripts/gen_george.sh
+scripts/make_george_film.py
+scripts/make_portrait_film.py
+scripts/make_short.py
+scripts/make_thumbnails.py
+src/components/transformer/
+src/projects/transformer*
+src/projects/leadTimeProof*
+src/scenes/transformer*
+src/scenes/leadTimeProof*
+src/vendor/

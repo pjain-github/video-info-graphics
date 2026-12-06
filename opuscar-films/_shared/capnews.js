@@ -1,6 +1,6 @@
 // ================================================================ CAPTION NEWS kit (red-glass version)
 // Captions-first news that reads with the sound off, borrowed as grammar from the Opuscar "Caption News" style and
-// rebuilt in our theme: red keyword blocks (not yellow), white bold type, our 3D block world as the "footage".
+// rebuilt in our theme: red keyword blocks (red = text), white bold type, our 3D block world as the "footage" (animated in the meaning colours).
 // Grammar: one caption line at a time, slammed in chunks, one keyword on a red block, a smaller context line under it;
 // a channel bug top-left, a source tag under it whenever a number is on screen, a credit chip top-right on clips;
 // hard cuts on a 120 BPM half-beat grid (every cut at a multiple of 0.5 s); a hook number within 0.15 s; rolling counters;

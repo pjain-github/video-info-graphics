@@ -29,7 +29,7 @@ This is the look of "The $650B AI Boom Is Waiting on a Transformer" (Acts 1–7)
 
 ## How to build it (this repo)
 - Each act is one Three.js film in `opuscar-films/actN-projection/`. Acts 3–7 are generated from `opuscar-films/_src/actN.js` by `opuscar-films/_shared/build.py N`, which pastes in the shared head, geometry, text system (`common2d.js`) and the transformer model. Acts 1–2 are single hand-written files.
-- Time everything to the narration: `T('word', n)` looks up word starts in `audio/actN.words.json` (mind the occurrence index `n`). When narration changes length, do not rebuild: retime with `scripts/make_george_film.py` (see `docs/reference/NARRATION.md`).
+- Time everything to the narration: `T('word', n)` looks up word starts in `audio/actN.words.json` (mind the occurrence index `n`). When narration changes length, do not rebuild: retime with `scripts/make_george_film.py` (Acts 1–7 only; that script and the act films are archived locally and git-ignored) (see `docs/reference/NARRATION.md`).
 - Render with the Opuscar `video.mjs` at 30 fps (1080p), then mux the narration; check **stills first** (`still.mjs`, always 1920×1080) at every cue. See `docs/reference/NARRATION.md` for narration and `references/background_music/README.md` plus `scripts/music_tools.py` for music.
 
 ## Red-glass layer and flat beats

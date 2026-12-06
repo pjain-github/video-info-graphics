@@ -2,12 +2,12 @@
 // Grammar borrowed from the Opuscar "Engineering Briefing Board" style, rebuilt in our theme: one continuous dark slate
 // wall in the room (frame, tray, ghosts of erased work); our white block models stand on ledges pinned with magnets;
 // ink draws itself with fixed meanings: WHITE = names and facts, GREY = measurement (axes, dimension lines,
-// measured numbers), RED = the decision only (an overrun, a stamp, the key word of the verdict; two or three per frame).
+// measured numbers), ORANGE = overrun lines; RED = text only (late labels, stamps, the verdict keyword).
 // The camera rides the lines from fact to fact; each tested item gets a held judgement frame; the whole wall is seen
 // only once, in the final pull-back. No cuts, no fades.
 // Board coordinates: model units on the board face (x right, y up, z = BZ). Ink and lettering are 2D, projected from
 // the board, so they stay crisp at any zoom. Needs HEAD, GEOM, GUTIL, C2D, RG.
-const BZ = 22, INK_W = '#eef0f2', INK_B = '#aab2be';   // white = names and facts, theme grey = measurement, RED2 = the decision; type = the theme's fonts
+const BZ = 22, INK_W = '#eef0f2', INK_B = '#aab2be';   // white = names and facts, theme grey = measurement, ORANGE2 = overrun lines, RED2 = text only (late labels, stamps, verdict keyword)
 const bP = (x, y, z = BZ) => projP([x, y, z]);
 const bScale = (x, y) => { const a = bP(x, y), b = bP(x + 100, y); return a && b ? Math.hypot(b[0] - a[0], b[1] - a[1]) / 100 : 0; };
 // the wall: slate board with ghosts and window falloff, aluminium frame, marker tray with markers, dark wall behind
