@@ -135,6 +135,16 @@ function videoCard(t, a0, a1, im, cap, sub, label = 'AI-GENERATED · ILLUSTRATIV
   txt(cap, x + 24, y + fh + 58, BOLD(34), '#f4f5f6', a, { ls: -.5 }); if (sub) txt(sub, x + 24, y + fh + 94, F.mono(22), 'rgba(220,226,235,.62)', a, { ls: 1 });
   txt(label, x + fw - 24, y + fh + 58, F.mono(20), 'rgba(235,238,242,.75)', a, { right: true, ls: 3 });
 }
+// Full-bleed video behind our text: the frame fills the screen, a dark layer + vignette + cool tint match it to the theme (so a bright or white clip never fights the red glass), then the caller draws headline()/textBeat()/gcard() over it (centre or top).
+// o.dim = darkness of the layer (0.45 default, raise to 0.6 for light clips), o.push = slow push-in. Pair with scripts/grade_clip.sh so the clip is already dark.
+function videoBg(t, a0, a1, im, o = {}) {
+  const a = env(t, a0, a1, .5, .5); if (a <= 0 || !im || !im.naturalWidth) return; const z = 1 + (o.push ?? .05) * seg(t, a0, a1), sc = Math.max(W / im.naturalWidth, H / im.naturalHeight) * z, w = im.naturalWidth * sc, h = im.naturalHeight * sc;
+  g.save(); g.globalAlpha = a; g.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
+  g.fillStyle = `rgba(4,5,9,${o.dim ?? .45})`; g.fillRect(0, 0, W, H);                                   // darken
+  const v = g.createRadialGradient(W / 2, H / 2, 280, W / 2, H / 2, 1150); v.addColorStop(0, 'rgba(4,5,9,0)'); v.addColorStop(1, 'rgba(4,5,9,.72)'); g.fillStyle = v; g.fillRect(0, 0, W, H);   // vignette
+  g.fillStyle = 'rgba(14,22,40,.18)'; g.fillRect(0, 0, W, H);                                            // cool tint
+  g.restore();
+}
 
 // ---------------- shared props (white blocks): a large power transformer and a data-hall rack row
 // blockTransformer(par, {s}) -> Group: tank, radiator fins on both sides, three HV bushings, conservator. ~ 420 x 360 x 220 at s = 1. Base at y = 0.

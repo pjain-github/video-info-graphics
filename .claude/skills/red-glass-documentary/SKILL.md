@@ -73,8 +73,9 @@ The format: the projection-room 3D block world (base rules in `projection-room-s
 | Beat | Call | Notes |
 |---|---|---|
 | Plain text | `textBeat(t, a, b, kicker, lines, {red:[i], at:[…], px})` | centred, lines land one by one; `flatBg(k)` under it hides the room |
-| News card | `newsCard(t, a, b, x, y, w, {src, date, head, hlHead, deck, body, hlBody, link})` | a generated summary, never a screenshot; highlight phrases must match whole words incl. punctuation (`article()` in common2d is the old serif card for Acts 1–7 only) |
+| News card | `newsCard(t, a, b, x, y, w, {src, date, head, hlHead, deck, body, hlBody, link})` | a generated summary (or a real article screenshot, see the YouTube-safe rules); highlight phrases must match whole words incl. punctuation (`article()` in common2d is the old serif card for Acts 1–7 only) |
 | Video | `videoCard(t, a, b, img, caption, sub, label)` | clip in a glass frame, slow push-in, "AI-GENERATED · ILLUSTRATIVE" on AI clips |
+| Video background | `videoBg(t, a, b, img, {dim, push})` | full-bleed clip + dark layer, vignette, cool tint; draw `headline`/`textBeat`/`gcard` over it (centre or top). First run light clips through `scripts/grade_clip.sh in out [target]` (darkens to ~48/255, blue-black, vignette, 1080p) |
 | Headline | `headline(t, a, b, kicker, line1, line2, pos, {px, d2, dim})` | bold white line, red second line; `dim` for a question |
 | Glass readout | `gcard(t, a, b, 'left'\|'right'\|'top', {kick, big, unit, label, note, w})` | `buildOff(READ)` moves the model to the free side |
 | List card | `glist(t, a, b, pos, kicker, [[name, sub], …])` | rows with red dots |
@@ -157,7 +158,7 @@ They change the structure, never the look: the same text, cards, fonts and colou
 
 ## Rules that keep it YouTube-safe
 - Fact-check every on-screen figure (`fact-check-script`). Label estimates and say "as reported" with a source.
-- News cards are generated summaries of real reporting, with the outlet and date in the footer. Never use fake quotes or screenshots.
+- News cards are generated summaries of real reporting, with the outlet and date in the footer. **Prefer recreating the article as a red-glass `newsCard` with the source (and the outlet's real logo, unaltered) in the footer**; it gives control over what is highlighted and keeps the look. Real logos from Wikimedia Commons and free stock video (Mixkit licence) are fine. Real article screenshots are also fine as insets (capture with `scripts/capture_articles.mjs <urls.json> <outDir>`): keep the outlet name visible, hold 4–5 s, highlight the cited sentence, crop faces and ads, and fall back to a generated card for paywalled or bot-blocked pages. Never use fake quotes or edit a screenshot's text.
 - Label AI clips on screen, and tick YouTube's altered/synthetic content box for realistic clips. No AI likeness of real people.
 - Vary the beat order between episodes: templated, repetitive videos are what gets channels demonetised.
 - Music: credit the track in the description (`references/background_music/README.md`). Track files and `.env` are never committed, and `output/` is ignored.

@@ -30,7 +30,7 @@ clips="$ROOT/opuscar-films/_src/$name.clips"
 if [ -f "$clips" ]; then
   while read -r d v; do
     case "$d" in ''|\#*) continue ;; esac
-    if [ ! -f "$film/$d/f001.jpg" ]; then mkdir -p "$film/$d"; ffmpeg -v error -y -i "$ROOT/$v" -vf fps=30,scale=1920:1080 -q:v 3 "$film/$d/f%03d.jpg"; echo "clip frames: $d <- $v"; fi
+    if [ ! -f "$film/$d/f001.jpg" ]; then mkdir -p "$film/$d"; ffmpeg -nostdin -v error -y -i "$ROOT/$v" -vf fps=30,scale=1920:1080 -q:v 3 "$film/$d/f%03d.jpg"; echo "clip frames: $d <- $v"; fi
   done < "$clips"
 fi
 mkdir -p "$OPUS/films"; rm -rf "$OPUS/films/$name"; cp -r "$film" "$OPUS/films/$name"
@@ -50,7 +50,7 @@ while [ $# -gt 0 ]; do case "$1" in
   *) echo "unknown option $1"; exit 2 ;; esac; done
 mkdir -p "$(dirname "$out")"; silent="${out%.mp4}.silent.mp4"
 keep=""; command -v caffeinate >/dev/null && keep="caffeinate -i"          # macOS: keep the Mac awake during long renders
-(cd "$OPUS" && $keep node core/render/video.mjs "films/$name" --fps 30 --workers 3 --out "$silent")
+(cd "$OPUS" && $keep node core/render/video.mjs "films/$name" --fps 30 --workers ${WORKERS:-3} --out "$silent")
 dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$silent")
 fo=$(python3 -c "print(max(0, $dur - 2))")
 if [ -n "$voice" ] && [ -n "$music" ]; then          # narration on top, music ducked under it

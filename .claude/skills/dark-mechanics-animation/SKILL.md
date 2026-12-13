@@ -20,7 +20,7 @@ A reference video may teach **techniques** (draw-ons, zoom-outs, typing, stagger
 
 Test: would a viewer of the reference recognize the scene? If so, redesign it. Say plainly how close any result is; own drawings alone don't make it original.
 
-`agentMechanicsV2` is a **practice piece that fails this test**: its mazes, hexagon hub, three-stop route and stop flashes follow its reference closely. Reuse its code and motion skills, not its pictures. `docs/REFERENCE_ANIMATIONS.md` records where they came from.
+`agentMechanicsV2` is a **practice piece that fails this test**: its mazes, hexagon hub, three-stop route and stop flashes follow its reference closely. Reuse its code and motion skills, not its pictures. `docs/reference/REFERENCE_ANIMATIONS.md` records where they came from.
 
 ## 3. Look
 | Item | Rule |

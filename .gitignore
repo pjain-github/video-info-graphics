@@ -63,3 +63,5 @@ src/projects/leadTimeProof*
 src/scenes/transformer*
 src/scenes/leadTimeProof*
 src/vendor/
+# Built Builder.ai episode films (frames, logos); rebuilt from opuscar-films/_src
+opuscar-films/builderAct*/
